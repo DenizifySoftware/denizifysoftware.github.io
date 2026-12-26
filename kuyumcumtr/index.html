@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="kt.css">
+  <script type="module" src="assets/model-viewer.min.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -87,8 +88,7 @@
     </div>
     <div class="stage reveal" id="heroStage">
       <div class="stage__halo"></div>
-      <canvas id="heroRing" aria-label="Döndürülebilir 3D altın yüzük"></canvas>
-      <span class="stage__fallback"></span>
+      <model-viewer id="heroRing" src="assets/yuzuk.glb" poster="assets/ring-poster.png" alt="Tektaş yüzük 3D modeli" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" shadow-softness="0.9" camera-controls auto-rotate rotation-per-second="26deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%" ></model-viewer>
       <span class="stage__hint"><svg class="icon"><use href="#i-cube"/></svg>Sürükleyerek döndürün</span>
     </div>
   </div>
@@ -99,17 +99,16 @@
   <div class="cont">
     <span class="eyebrow reveal">3D deneme atölyesi</span>
     <h2 class="reveal">Alyansı, tektaşı <span class="grad">satın almadan önce</span> görün.</h2>
-    <p class="lead reveal">Aşağıdaki yüzük gerçek zamanlı 3D çizilir: döndürün, metali ve taşı değiştirin. Müşterileriniz uygulamada ürünleri bu şekilde inceler.</p>
+    <p class="lead reveal">Aşağıdaki, uygulamadaki gerçek 3D yüzük modeli: sürükleyip döndürün, metali ve stüdyo ışığını değiştirin. Müşterileriniz uygulamada ürünleri bu şekilde inceler.</p>
     <div class="lab reveal">
-      <div class="stage" style="max-height:520px"><div class="stage__halo"></div><canvas id="labRing" aria-label="Özelleştirilebilir 3D yüzük"></canvas><span class="stage__fallback"></span></div>
+      <div class="stage" style="max-height:520px"><div class="stage__halo"></div><model-viewer id="labRing" src="assets/yuzuk.glb" poster="assets/ring-poster.png" alt="Tektaş yüzük 3D modeli" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" shadow-softness="0.9" camera-controls auto-rotate rotation-per-second="26deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%" ></model-viewer></div>
       <div class="ctl">
-        <div><h3>Metal</h3><div class="swatches" id="metals"></div></div>
-        <div><h3>Taş</h3><div class="swatches" id="gems"></div></div>
-        <div><h3>Taş büyüklüğü</h3><div class="range"><input id="gemSize" type="range" min="0.13" max="0.30" step="0.005" value="0.2" aria-label="Taş büyüklüğü"><output id="gemOut">0,50 ct</output></div></div>
-        <div><h3>Kuşak genişliği</h3><div class="range"><input id="band" type="range" min="0.10" max="0.26" step="0.005" value="0.16" aria-label="Kuşak genişliği"><output id="bandOut">4,0 mm</output></div></div>
+        <div><h3>Metal (uygulamadaki ön ayarlar)</h3><div class="swatches" id="metals"></div></div>
+        <div><h3>Stüdyo ışığı</h3><div class="swatches" id="lights"></div></div>
+        <div><h3>Pozlama</h3><div class="range"><input id="expo" type="range" min="0.6" max="1.6" step="0.05" value="1.05" aria-label="Pozlama"><output id="expoOut">1,05</output></div></div>
         <label class="toggle"><input id="spin" type="checkbox" checked> Kendiliğinden dönsün</label>
-        <div class="spec" aria-live="polite"><div><small>Ayar</small><b id="spAyar">14 ayar</b></div><div><small>Tahmini</small><b id="spGram">3,4 g</b></div><div><small>Taş</small><b id="spGem">Pırlanta</b></div></div>
-        <p class="note" style="text-align:left;margin:0">Değerler örnektir; gerçek ürün bilgisi mağazanın girdiği ayar ve gramdan gelir.</p>
+        <div class="spec" aria-live="polite"><div><small>Malzeme</small><b id="spAyar">14 Ayar</b></div><div><small>İç çap</small><b id="spCap">17,1 mm</b></div><div><small>Model</small><b>Tektaş</b></div></div>
+        <p class="note" style="text-align:left;margin:0">Bu 3D görünüm ürün fotoğraflarından yapay zekâ ile üretilmiştir; ölçü, renk ve ayrıntılar gerçek üründen farklı olabilir. (Uygulamadaki yasal bildirimle aynıdır.)</p>
       </div>
     </div>
     <div class="tryon reveal">

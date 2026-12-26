@@ -274,3 +274,76 @@ h2{font-size:clamp(1.9rem,4.2vw,3rem);margin:.6rem 0 .8rem}
 .foot a{color:var(--gold)}
 
 [hidden]{display:none!important}
+
+/* ---- gerçek 3D model (model-viewer) ---- */
+model-viewer{width:100%;height:100%;display:block;background:transparent;--poster-color:transparent;--progress-bar-color:#e3b44a;outline:none;cursor:grab}
+.stage model-viewer{position:absolute;inset:0}
+.cv3 model-viewer{position:absolute;inset:0}
+.disc{color:#8a8f98;font-size:8.5px;line-height:1.35;display:block}
+.presets{display:flex;gap:5px;flex-wrap:wrap}
+.pre{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border-radius:999px;background:#efe9d9;font-size:8.5px;font-weight:600;transition:.3s}
+.pre i{width:9px;height:9px;border-radius:50%}
+.pre.on{background:#8a5200;color:#fff}
+/* müşteri ekranları: gerçek yerleşim */
+.app-top{display:flex;justify-content:space-between;align-items:center;color:#8a5200}
+.app-top .icon{width:20px;height:20px}
+.bellw{position:relative;margin-left:auto;margin-right:10px;display:inline-flex}
+.dot{position:absolute;right:-1px;top:-1px;width:7px;height:7px;border-radius:50%;background:#ff4d4f}
+.themebtn{width:28px;height:28px;border-radius:50%;border:2px solid #8a5200;display:grid;place-items:center;font-size:14px}
+.logo-tile{display:grid;place-items:center;margin-top:-2px}
+.logo-tile img{width:52px;height:52px;border-radius:14px}
+.clock{text-align:center;font-size:10px;color:#6b6350;font-variant-numeric:tabular-nums;margin-top:-4px}
+.marq{overflow:hidden;white-space:nowrap;font-weight:700;font-size:10px;color:#4a4a44}
+.marq span{display:inline-block;animation:mq 12s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.arrowt{width:24px;height:24px;border-radius:8px;background:#e5f2ea;color:#137333;display:grid;place-items:center;font-weight:700}
+.search{display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:12px;background:#fff;border:1px solid #e4dcc6;color:#8a8f98;font-size:11px}
+.prod .im{position:relative;overflow:hidden;padding:0}
+.prod .im img{width:100%;height:100%;object-fit:cover;display:block}
+.bdg{position:absolute;left:4px;top:4px;background:#8a5200;color:#fff;font-style:normal;font-weight:800;font-size:7.5px;padding:2px 5px;border-radius:6px}
+.stok{color:#137333!important}
+.hero-im{padding:0;overflow:hidden}
+.hero-im img{width:100%;height:100%;object-fit:cover;background:#faf0d8}
+.bdg2{background:#8a5200;color:#fff;font-weight:800;font-size:8px;padding:3px 6px;border-radius:6px}
+.kv{display:flex;justify-content:space-between;font-size:11.5px;padding:4px 0;border-bottom:1px solid #eee6d1}
+.kv span{color:#6b6350}
+.mini{width:42px;height:42px;border-radius:10px;object-fit:cover;background:#faf0d8}
+.field{min-height:36px;padding:9px 11px;border-radius:12px;background:#fff;border:1.5px solid #8a5200;font-weight:600;font-size:13px;letter-spacing:.02em}
+.field.tall{min-height:74px;font-weight:500;font-size:11.5px;line-height:1.4}
+.codes{display:flex;gap:6px}
+.codes i{flex:1;text-align:center;font-style:normal;font:700 17px var(--display);padding:9px 0;border-radius:10px;background:#faf0d8;border:1px solid #8a5200;animation:pop .4s both}
+.chipok{padding:6px 11px;border-radius:999px;background:#d7f3df;color:#137333;font-weight:700;font-size:10.5px}
+.chipst{padding:3px 9px;border-radius:999px;background:#faf0d8;color:#8a5200;font-weight:700;font-size:9.5px;white-space:nowrap}
+.chipst.alt{background:#e8eefc;color:#1d4ed8}
+/* yönetici: sohbet / sesli asistan */
+.thumb{width:34px;height:34px;border-radius:9px;object-fit:cover}
+.chat{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;overflow:hidden}
+.chat .bub{animation:sin .4s var(--ease)}
+.bub b{color:#e3b44a}.bub.me b{color:#2a1f05}
+.tool{align-self:flex-start;display:inline-flex;gap:7px;align-items:center;padding:5px 10px;border-radius:999px;border:1px solid #5a4a26;color:#a79c82;font-size:10.5px;animation:sin .4s both}
+.tool.done{color:#34d399;border-color:rgba(52,211,153,.4)}
+.tool i{font-style:normal;font-weight:700}
+.tool i.spin{width:10px;height:10px;border-radius:50%;border:2px solid #5a4a26;border-top-color:#e3b44a;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.conf{background:#2a2316;border:1px solid #e3b44a;border-radius:14px;padding:11px;display:grid;gap:4px;animation:sin .5s both}
+.conf small{color:#cdbfa0;font-size:10.5px}
+.cbtn{display:flex;gap:7px;margin-top:5px}
+.cbtn span{flex:1;text-align:center;padding:7px;border-radius:999px;border:1px solid #5a4a26;font-weight:700;font-size:11px}
+.cbtn .ok1{background:#e3b44a;color:#2a1f05;border-color:#e3b44a}
+.cbtn .prs{animation:press 1s both}
+.inbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:999px;background:#1f1a11;border:1px solid #332b1a;color:#7a705a;font-size:9.5px}
+.inbar i{width:26px;height:26px;border-radius:50%;background:#e3b44a;color:#2a1f05;display:grid;place-items:center;flex:none}
+.lv{display:grid;justify-items:center;gap:5px;text-align:center}
+.lv b{font-size:11.5px}.lv small{font-size:9px}
+.holdbtn{position:relative;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#e3b44a,#8a5200);display:grid;place-items:center;color:#2a1f05;transition:transform .25s}
+.holdbtn .icon{width:28px;height:28px}
+.holdbtn s{position:absolute;inset:0;border-radius:50%;border:2px solid #e3b44a;opacity:0}
+.holdbtn.on{transform:scale(.92)}
+.holdbtn.on s,.holdbtn.talk s{animation:ripple 1.3s linear infinite}
+.holdbtn.on s+s,.holdbtn.talk s+s{animation-delay:.65s}
+.holdbtn.talk{background:radial-gradient(circle,#34d399,#0f6b4c)}
+.vsm{display:block;margin-top:5px;color:#a79c82;font-size:8.5px}
+.lab .stage{aspect-ratio:1/1}
+.prod small{display:block}
+.thumb{background:#faf0d8}
+.pl b{font-size:12px}.pl .v span{font-size:12px}
