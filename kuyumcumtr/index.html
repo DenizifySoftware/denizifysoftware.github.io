@@ -108,15 +108,15 @@
   <div class="cont">
     <span class="eyebrow reveal">3D deneme atölyesi</span>
     <h2 class="reveal">Alyansı, tektaşı <span class="grad">satın almadan önce</span> görün.</h2>
-    <p class="lead reveal">Aşağıdaki, uygulamadaki gerçek 3D yüzük modeli: sürükleyip döndürün, metali ve stüdyo ışığını değiştirin. Müşterileriniz uygulamada ürünleri bu şekilde inceler.</p>
+    <p class="lead reveal">Aşağıdaki yüzük, ürün fotoğrafından üretilmiş gerçek 3D model: sürükleyip döndürün, metal rengini ve stüdyo ışığını değiştirin. Müşterileriniz uygulamada ürünleri bu şekilde inceler.</p>
     <div class="lab reveal">
-      <div class="stage" style="max-height:520px"><div class="stage__halo"></div><model-viewer id="labRing" src="assets/yuzuk.glb" poster="assets/ring-poster.png" alt="Tektaş yüzük 3D modeli" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" shadow-softness="0.9" camera-controls auto-rotate rotation-per-second="26deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%" ></model-viewer></div>
+      <div class="stage" style="max-height:520px"><div class="stage__halo"></div><model-viewer id="labRing" src="assets/pirlanta.glb" poster="assets/pirlanta-poster.png" alt="Pırlanta tektaş yüzük 3D modeli" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" shadow-softness="0.9" camera-controls auto-rotate rotation-per-second="26deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%" ></model-viewer></div>
       <div class="ctl">
-        <div><h3>Metal (uygulamadaki ön ayarlar)</h3><div class="swatches" id="metals"></div></div>
+        <div><h3>Metal rengi</h3><div class="swatches" id="metals"></div></div>
         <div><h3>Stüdyo ışığı</h3><div class="swatches" id="lights"></div></div>
         <div><h3>Pozlama</h3><div class="range"><input id="expo" type="range" min="0.6" max="1.6" step="0.05" value="1.05" aria-label="Pozlama"><output id="expoOut">1,05</output></div></div>
         <label class="toggle"><input id="spin" type="checkbox" checked> Kendiliğinden dönsün</label>
-        <div class="spec" aria-live="polite"><div><small>Malzeme</small><b id="spAyar">14 Ayar</b></div><div><small>İç çap</small><b id="spCap">17,1 mm</b></div><div><small>Model</small><b>Tektaş</b></div></div>
+        <div class="spec" aria-live="polite"><div><small>Malzeme</small><b id="spAyar">Beyaz Altın</b></div><div><small>Taş</small><b id="spCap">Pırlanta</b></div><div><small>Model</small><b>Tektaş</b></div></div>
         <p class="note" style="text-align:left;margin:0">Bu 3D görünüm ürün fotoğraflarından yapay zekâ ile üretilmiştir; ölçü, renk ve ayrıntılar gerçek üründen farklı olabilir. (Uygulamadaki yasal bildirimle aynıdır.)</p>
       </div>
     </div>
@@ -183,9 +183,9 @@
     <h2 class="reveal">Okut. Bas. <span class="grad">Teslim et.</span></h2>
     <p class="lead reveal">Kasa programı barkod okuyucu, etiket yazıcı ve fiş yazıcıyla birlikte çalışır: kasiyer klavyeye dokunmadan satışı bitirir.</p>
     <div class="hwgrid">
-      <article class="hw reveal"><div class="hw__art" id="hwScan"><div class="lab"><div class="bars"></div><small>999000000012</small></div><i class="laser"></i><span class="beep">✓ Sepete eklendi</span></div><h3>Barkod okuyucu</h3><p>Okutun; cihaz Enter'ı kendisi gönderir. Ad, ayar, gram ve güncel fiyat saniyede sepette.</p></article>
-      <article class="hw reveal"><div class="hw__art" id="hwLabel"><div class="prn"><i></i></div><div class="lab out"><div class="bars"></div><small>14 Ayar · 3,42 g</small></div></div><h3>Barkod etiketi</h3><p>Ürün kaydedilince barkod kendiliğinden üretilir; etiketi Zebra (ZPL) yazıcıdan basarsınız. Barkodsuz ürün satılamaz, böylece stok şaşmaz.</p></article>
-      <article class="hw reveal"><div class="hw__art" id="hwReceipt"><div class="prn prn--r"><i></i></div><div class="rc"><b>Örnek Kuyumculuk</b><span>Tektaş Yüzük<em>14.620 ₺</em></span><span>Nakit<em>14.620 ₺</em></span><hr><b>Teşekkür ederiz</b></div></div><h3>Fiş yazdır</h3><p>Defterden ve tahsilatlardan tek tuşla fiş alın; gün sonunda tüm hareketleri PDF olarak kaydedin.</p></article>
+      <article class="hw reveal"><div class="hw__art" id="hwScan"><div class="blabel"><div class="bars"></div><small>999000000012</small></div><i class="laser"></i><span class="beep">✓ Sepete eklendi</span></div><h3>Barkod okuyucu</h3><p>Okutun; cihaz Enter'ı kendisi gönderir. Ad, ayar, gram ve güncel fiyat saniyede sepette.</p></article>
+      <article class="hw reveal"><div class="hw__art" id="hwLabel"><div class="prn"><i></i></div><div class="blabel out"><div class="bars"></div><small>14 Ayar · 2,90 g</small></div></div><h3>Barkod etiketi</h3><p>Ürün kaydedilince barkod kendiliğinden üretilir; etiketi Zebra (ZPL) yazıcıdan basarsınız. Barkodsuz ürün satılamaz, böylece stok şaşmaz.</p></article>
+      <article class="hw reveal"><div class="hw__art" id="hwReceipt"><div class="prn prn--r"><i></i></div><div class="rc"><b>Örnek Kuyumculuk</b><span>Pırlanta Yüzük<em>14.620 ₺</em></span><span>Nakit<em>14.620 ₺</em></span><hr><b>Teşekkür ederiz</b></div></div><h3>Fiş yazdır</h3><p>Defterden ve tahsilatlardan tek tuşla fiş alın; gün sonunda tüm hareketleri PDF olarak kaydedin.</p></article>
     </div>
   </div>
 </section>

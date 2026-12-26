@@ -33,16 +33,17 @@
     beyaz: { n: 'Beyaz Altın', c: [.87, .86, .82], r: .16, sw: '#DCDAD2' },
     gumus: { n: 'Gümüş', c: [.972, .96, .915], r: .22, sw: '#C9CCD1' },
   };
-  const applyPre = mv => { if (!mv.model || !mv._p) return; mv.model.materials.forEach(m => { const b = m.pbrMetallicRoughness; b.setBaseColorFactor([...mv._p.c, 1]); b.setMetallicFactor(1); b.setRoughnessFactor(mv._p.r); }); };
-  function setPre(mv, p) { mv._p = p; if (mv.loaded) applyPre(mv); else if (!mv._h) { mv._h = 1; mv.addEventListener('load', () => applyPre(mv)); } }
+  const TINT = { k22: [1, .82, .38], k14: [1, .88, .58], rose: [1, .74, .66], beyaz: [1, 1, 1], gumus: [.95, .97, 1] };
+  const applyPre = mv => { if (!mv.model || !mv._p) return; const m = mv.model.materials[0]; if (m) m.pbrMetallicRoughness.setBaseColorFactor([...(TINT[mv._p.k] || [1, 1, 1]), 1]); };
+  function setPre(mv, p, k) { mv._p = Object.assign({ k }, p); if (mv.loaded) applyPre(mv); else if (!mv._h) { mv._h = 1; mv.addEventListener('load', () => applyPre(mv)); } }
   const heroMv = $('#heroRing'), labMv = $('#labRing');
-  setPre(labMv, PRE.k14);
+  setPre(labMv, PRE.beyaz, 'beyaz');
   const LIGHTS = { notr: ['Nötr stüdyo', 'assets/studio-notr.hdr', 'linear-gradient(135deg,#fff,#cfd3da)'], kucuk: ['Küçük stüdyo', 'assets/studio-kucuk.hdr', 'linear-gradient(135deg,#f4e3c0,#9b8350)'] };
   const sw = (box, data, cur, fn) => {
     box.innerHTML = Object.entries(data).map(([k, v]) => `<button class="sw" type="button" data-k="${k}" aria-pressed="${k === cur}"><i style="background:${v.sw || v[2]}"></i>${v.n || v[0]}</button>`).join('');
     box.addEventListener('click', e => { const b = e.target.closest('.sw'); if (!b) return; $$('.sw', box).forEach(x => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.k); });
   };
-  sw($('#metals'), PRE, 'k14', k => { setPre(labMv, PRE[k]); $('#spAyar').textContent = PRE[k].n.replace(' Altın', ''); });
+  sw($('#metals'), PRE, 'beyaz', k => { setPre(labMv, PRE[k], k); $('#spAyar').textContent = PRE[k].n; });
   sw($('#lights'), LIGHTS, 'notr', k => { labMv.environmentImage = LIGHTS[k][1]; });
   $('#expo').addEventListener('input', e => { labMv.exposure = +e.target.value; $('#expoOut').textContent = tr(+e.target.value); });
   $('#spin').addEventListener('change', e => { labMv.autoRotate = e.target.checked; });
@@ -232,7 +233,7 @@
       init(el, c) { c.after(() => { const b = $('[data-st="0"]', el); if (b) { b.textContent = '0'; b.style.color = '#f87171'; b.closest('.tr').style.background = 'rgba(248,113,113,.12)'; } }, 1500); } },
     { t: 'Barkod etiketi', d: 'Ürünü kaydedince barkod kendiliğinden üretilir. Önizlemeyi görüp etiketi Zebra (ZPL) yazıcıdan basarsınız. Barkodsuz ürün satılamaz.', side: 2,
       html: `<div class="pos__top"><b>Ürün: Pırlanta Tektaş Yüzük</b><span class="pill" data-s>Barkod hazır</span></div><div class="split"><div><div class="kv2"><span>Ayar</span><b>14</b></div><div class="kv2"><span>Gram</span><b>2,90</b></div><div class="kv2"><span>Stok</span><b>1</b></div><div class="btnrow"><span class="pbtn g">Barkod Oluştur</span><span class="pbtn" data-p>🖨 Barkodu Yazdır</span></div><small data-m style="color:#34d399;min-height:14px"></small></div>
-      <div class="lab big"><small>BARKOD ÖNİZLEME</small><div class="bars"></div><small>999000000012</small><small>14 Ayar · 2,90 g</small></div></div>`,
+      <div class="blabel big"><small>BARKOD ÖNİZLEME</small><div class="bars"></div><small>999000000012</small><small>14 Ayar · 2,90 g</small></div></div>`,
       init(el, c) { c.after(() => $('[data-p]', el).classList.add('hit'), 1600); c.after(() => { $('[data-m]', el).textContent = '✓ Zebra (ZPL) yazıcıya gönderildi'; const s = $('[data-s]', el); s.textContent = 'Basıldı ✓'; s.className = 'pill ok'; }, 2300); } },
     { t: 'e-Fatura', d: 'Satıştan e-fatura / e-arşiv belgesi hazırlayıp gönderin. Şu an test ortamında çalışır.', pilot: true, side: 3,
       html: `<div class="pos__top"><b>e-Arşiv Fatura</b><span class="pill">Test ortamı</span></div><div class="doc"><div style="display:flex;justify-content:space-between"><b>Örnek Kuyumculuk</b><span>No: TEST-0001</span></div><hr><span>Alıcı: Elif D.</span><div style="display:flex;justify-content:space-between"><span>Pırlanta Tektaş Yüzük · 14 ayar · 2,90 g</span><b>14.620 ₺</b></div><div style="display:flex;justify-content:space-between"><span>Zincir · 14 ayar · 2,10 g</span><b>4.310 ₺</b></div><hr><div style="display:flex;justify-content:space-between"><b>Toplam</b><b>18.930 ₺</b></div><span class="stamp">GÖNDERİLDİ</span></div>` },

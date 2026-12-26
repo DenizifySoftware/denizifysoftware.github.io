@@ -364,20 +364,20 @@ model-viewer{width:100%;height:100%;display:block;background:transparent;--poste
 .hw{padding:1.2rem;border-radius:24px;border:1px solid #3a2f18;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
 .hw h3{margin:1rem 0 .3rem}.hw p{color:#b8ae96;line-height:1.5;font-size:.95rem}
 .hw__art{position:relative;height:210px;border-radius:18px;background:radial-gradient(circle at 50% 30%,#2a2316,#120f08);overflow:hidden;display:grid;place-items:center}
-.lab{background:#fff;border-radius:8px;padding:10px 14px;display:grid;gap:4px;justify-items:center;color:#222;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-.lab small{font:600 10px var(--display,sans-serif);letter-spacing:.08em;color:#333}
+.blabel{background:#fff;border-radius:8px;padding:10px 14px;display:grid;gap:4px;justify-items:center;color:#222;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.blabel small{font:600 10px var(--display,sans-serif);letter-spacing:.08em;color:#333}
 .bars{display:flex;height:44px;gap:1px;align-items:stretch}
 .bars i{display:block;background:#111;min-width:1px}
 .bars:empty{width:110px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 3px,#111 3px 6px,#fff 6px 7px,#111 7px 8px,#fff 8px 11px)}
-.lab.big{padding:18px 22px}.lab.big .bars{width:150px;height:70px}
+.blabel.big{padding:18px 22px}.blabel.big .bars{width:150px;height:70px}
 .laser{position:absolute;left:12%;right:12%;height:2px;background:#ff3b3b;box-shadow:0 0 14px 3px rgba(255,59,59,.7);animation:scan 2.4s ease-in-out infinite}
 @keyframes scan{0%,100%{top:34%;opacity:0}10%{opacity:1}50%{top:64%;opacity:1}90%{opacity:1}}
 .beep{position:absolute;bottom:14px;padding:5px 12px;border-radius:999px;background:#d7f3df;color:#137333;font-weight:700;font-size:12px;animation:beep 2.4s infinite}
 @keyframes beep{0%,48%{opacity:0;transform:translateY(8px)}56%,92%{opacity:1;transform:none}100%{opacity:0}}
-#hwScan .lab{transform:scale(1.15)}
+#hwScan .blabel{transform:scale(1.15)}
 .prn{position:absolute;top:26px;width:150px;height:46px;border-radius:12px;background:linear-gradient(#3b3b3b,#202020);box-shadow:0 8px 20px rgba(0,0,0,.5);z-index:2}
 .prn i{position:absolute;left:12px;right:12px;bottom:9px;height:5px;border-radius:3px;background:#0a0a0a}
-.lab.out{position:absolute;top:64px;animation:out 3.2s ease-in-out infinite;z-index:1}
+.blabel.out{position:absolute;top:64px;animation:out 3.2s ease-in-out infinite;z-index:1}
 @keyframes out{0%{transform:translateY(-58px);opacity:0}15%{opacity:1}55%,85%{transform:translateY(34px);opacity:1}100%{transform:translateY(34px);opacity:0}}
 .rc{background:#fffdf7;color:#222;width:136px;padding:10px 10px 12px;border-radius:2px 2px 8px 8px;display:grid;gap:5px;font-size:10px;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.45);font-family:ui-monospace,Menlo,monospace}
 .rc span{display:flex;justify-content:space-between}.rc em{font-style:normal;font-weight:700}.rc hr{border:0;border-top:1px dashed #999;margin:2px 0}
