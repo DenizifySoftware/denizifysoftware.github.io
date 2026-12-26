@@ -60,8 +60,10 @@
     <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
     <nav class="nav__links" id="links" aria-label="Sayfa menüsü">
       <a href="#atolye">3D Deneme</a>
+      <a href="#vitrin">Ürün</a>
       <a href="#musteri">Müşteri</a>
       <a href="#yonetici">Yönetici</a>
+      <a href="#tezgah">Tezgâh</a>
       <a href="#ozellikler">Özellikler</a>
       <a class="btn btn--gold" href="#iletisim" style="padding:.55rem 1.1rem;color:#2a1f05">Demo iste</a>
     </nav>
@@ -122,12 +124,35 @@
   </div>
 </section>
 
+<!-- 2b. Gerçek ürün: fotoğraf + 3D -->
+<section class="section" id="vitrin">
+  <div class="cont vit">
+    <div>
+      <span class="eyebrow reveal">Ürün vitrini</span>
+      <h2 class="reveal">Önce fotoğraf, sonra <span class="grad">3D.</span></h2>
+      <p class="lead reveal">Müşteriniz ürünün stüdyo fotoğraflarını görür; dilerse tek dokunuşla 3D'ye geçip yüzüğü her açıdan çevirir. Fotoğrafları mağaza yükler, 3D ise telefondan üretilir.</p>
+      <ul class="vit__list reveal">
+        <li><b>Fotoğraf</b><span>Ürün başına birden çok fotoğraf, kaydırarak.</span></li>
+        <li><b>3D</b><span>Yönetici telefondan oluşturur; müşteri parmağıyla çevirir.</span></li>
+        <li><b>Ayar · gram · stok</b><span>Her ürünün yanında, canlı.</span></li>
+      </ul>
+    </div>
+    <div class="vit__frame reveal" id="vitFrame">
+      <img src="assets/urunler/pirlanta-1.jpg" alt="Pırlanta tektaş yüzük, önden" class="on" data-m="0">
+      <img src="assets/urunler/pirlanta-2.jpg" alt="Pırlanta tektaş yüzük, yandan" data-m="1">
+      <model-viewer data-m="2" src="assets/yuzuk.glb" poster="assets/ring-poster.png" alt="Yüzük 3D" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" camera-controls auto-rotate rotation-per-second="30deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%"></model-viewer>
+      <div class="vit__tabs" role="tablist"><button type="button" class="on" data-i="0">Fotoğraf 1</button><button type="button" data-i="1">Fotoğraf 2</button><button type="button" data-i="2">3D</button></div>
+    </div>
+    <p class="note" style="grid-column:1/-1">Fotoğraflar örnek üründür. 3D görünüm ürün fotoğraflarından yapay zekâ ile üretilir; ölçü, renk ve ayrıntılar gerçek üründen farklı olabilir.</p>
+  </div>
+</section>
+
 <!-- 3. Müşteri gözünden -->
 <section class="section" id="musteri">
   <div class="cont">
     <span class="eyebrow reveal">Müşteri gözünden</span>
     <h2 class="reveal">Müşterileriniz için <span class="grad">tek uygulama.</span></h2>
-    <p class="lead reveal">Fiyata bakmak, ürün seçmek, ayırtmak, tamir randevusu almak — dükkâna gitmeden, telefonundan.</p>
+    <p class="lead reveal">Fiyata bakmak, ürün seçmek, ayırtmak, tamir randevusu almak, borcunu ve emanetini görmek, geçmiş alışverişlerine bakmak — dükkâna gitmeden, telefonundan.</p>
     <div class="player reveal" id="plCust" data-kind="cust"><div class="tabs" role="tablist" aria-label="Müşteri uygulaması adımları"></div><div class="stagebox"><div class="phone"><div class="scr"></div></div></div></div>
   </div>
 </section>
@@ -137,10 +162,24 @@
   <div class="cont">
     <span class="eyebrow reveal">Yönetici tarafı</span>
     <h2 class="reveal">Dükkân <span class="grad">elinizin altında.</span></h2>
-    <p class="lead reveal">Gün içinde telefonunuzdan, kasada bilgisayarınızdan: aynı veri, aynı anda.</p>
+    <p class="lead reveal">Gün içinde telefonunuzdan, kasada bilgisayarınızdan: aynı veri, aynı anda. Defterde kimin borcu, kimin emaneti var; tek dokunuşla hatırlatın.</p>
     <div class="seg reveal" role="group" aria-label="Görünüm"><button type="button" id="segM" aria-pressed="true"><svg class="icon"><use href="#i-phone"/></svg>Mobil</button><button type="button" id="segP" aria-pressed="false"><svg class="icon"><use href="#i-monitor"/></svg>Bilgisayar (Kasa)</button></div>
     <div class="player player--rev reveal" id="plAdm" data-kind="adm"><div class="stagebox"><div class="phone"><div class="scr dark"></div></div></div><div class="tabs" role="tablist" aria-label="Yönetim uygulaması adımları"></div></div>
     <div class="player player--rev" id="plPos" data-kind="pos" hidden><div class="stagebox"><div class="laptop"><div class="laptop__lid"><div class="pos"></div></div><div class="laptop__base"></div></div></div><div class="tabs" role="tablist" aria-label="Kasa programı adımları"></div></div>
+  </div>
+</section>
+
+<!-- 4b. Tezgâh donanımı -->
+<section class="section" id="tezgah">
+  <div class="cont">
+    <span class="eyebrow reveal">Tezgâhta</span>
+    <h2 class="reveal">Okut. Bas. <span class="grad">Teslim et.</span></h2>
+    <p class="lead reveal">Kasa programı barkod okuyucu, etiket yazıcı ve fiş yazıcıyla birlikte çalışır: kasiyer klavyeye dokunmadan satışı bitirir.</p>
+    <div class="hwgrid">
+      <article class="hw reveal"><div class="hw__art" id="hwScan"><div class="lab"><div class="bars"></div><small>999000000012</small></div><i class="laser"></i><span class="beep">✓ Sepete eklendi</span></div><h3>Barkod okuyucu</h3><p>Okutun; cihaz Enter'ı kendisi gönderir. Ad, ayar, gram ve güncel fiyat saniyede sepette.</p></article>
+      <article class="hw reveal"><div class="hw__art" id="hwLabel"><div class="prn"><i></i></div><div class="lab out"><div class="bars"></div><small>14 Ayar · 3,42 g</small></div></div><h3>Barkod etiketi</h3><p>Ürün kaydedilince barkod kendiliğinden üretilir; etiketi Zebra (ZPL) yazıcıdan basarsınız. Barkodsuz ürün satılamaz, böylece stok şaşmaz.</p></article>
+      <article class="hw reveal"><div class="hw__art" id="hwReceipt"><div class="prn prn--r"><i></i></div><div class="rc"><b>Örnek Kuyumculuk</b><span>Tektaş Yüzük<em>14.620 ₺</em></span><span>Nakit<em>14.620 ₺</em></span><hr><b>Teşekkür ederiz</b></div></div><h3>Fiş yazdır</h3><p>Defterden ve tahsilatlardan tek tuşla fiş alın; gün sonunda tüm hareketleri PDF olarak kaydedin.</p></article>
+    </div>
   </div>
 </section>
 
