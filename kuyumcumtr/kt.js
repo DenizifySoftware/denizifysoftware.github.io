@@ -275,6 +275,26 @@
     const bm = fr.querySelector('model-viewer'); if (bm) setPre(bm, PRE.beyaz);
   })();
   $$('.bars').forEach(b => { let s = ''; for (let i = 0; i < 34; i++) s += `<i style="width:${[1, 2, 3, 1, 2][(i * 7 + 3) % 5]}px"></i>`; b.innerHTML = s; });
+
+  /* ---------- ön kayıt: bilgiler yalnızca ziyaretçinin kendi tarayıcısında WhatsApp/e-posta taslağına dönüşür; sunucuya kaydedilmez ---------- */
+  (function () {
+    const TEL = '905456249711', MAIL = 'mustafad2ed48@gmail.com';
+    $$('[data-pre]').forEach(f => f.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const via = (ev.submitter && ev.submitter.dataset.via) || 'wa', msg = $('.pre__msg', f), v = n => (f.elements[n] && f.elements[n].value || '').trim();
+      const tel = v('tel').replace(/[\s()-]/g, '');
+      msg.className = 'pre__msg';
+      if (v('ad').length < 3) { msg.textContent = 'Lütfen adınızı ve soyadınızı yazın.'; msg.classList.add('err'); f.elements.ad.focus(); return; }
+      if (!/^(\+?90|0)?5\d{9}$/.test(tel)) { msg.textContent = 'Lütfen geçerli bir cep telefonu yazın (05xx xxx xx xx).'; msg.classList.add('err'); f.elements.tel.focus(); return; }
+      if (f.elements.onay && !f.elements.onay.checked) { msg.textContent = 'Devam etmek için onay kutusunu işaretleyin.'; msg.classList.add('err'); return; }
+      const ilgi = $$('input[name="ilgi"]:checked', f).map(x => x.value).join(', ');
+      const satirlar = ['Kuyumcum TR ön kayıt', 'Ad soyad: ' + v('ad'), 'Telefon: ' + v('tel'), v('dukkan') && 'Dükkân: ' + v('dukkan'), v('sehir') && 'Şehir: ' + v('sehir'), ilgi && 'İlgi: ' + ilgi, v('not') && 'Not: ' + v('not'), 'Fiyat bilgisi için dönüş bekliyorum.'].filter(Boolean).join('\n');
+      const url = via === 'mail' ? `mailto:${MAIL}?subject=${encodeURIComponent('Kuyumcum TR ön kayıt')}&body=${encodeURIComponent(satirlar)}` : `https://wa.me/${TEL}?text=${encodeURIComponent(satirlar)}`;
+      window.open(url, via === 'mail' ? '_self' : '_blank', 'noopener');
+      msg.textContent = (via === 'mail' ? 'E-posta taslağınız açıldı' : 'WhatsApp mesajınız hazırlandı') + '. Gönder tuşuna basarak tamamlayın; kısa sürede dönüş yapacağız.';
+      msg.classList.add('ok');
+    }));
+  })();
   /* ---------- özellikler ---------- */
   const F = [
     ['calc', 'Okut, sepet kendiliğinden dolsun', 'Barkod okuyucu Enter\'ı kendisi gönderir; ad, ayar, gram ve güncel fiyat saniyede sepette.', 1, 'Kasiyer klavyeye hiç dokunmadan satış yapabilir mi?'],

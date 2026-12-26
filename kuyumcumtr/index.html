@@ -65,7 +65,7 @@
       <a href="#yonetici">Yönetici</a>
       <a href="#tezgah">Tezgâh</a>
       <a href="#ozellikler">Özellikler</a>
-      <a class="btn btn--gold" href="#iletisim" style="padding:.55rem 1.1rem;color:#2a1f05">Demo iste</a>
+      <a class="btn btn--gold" href="#onkayit" style="padding:.55rem 1.1rem;color:#2a1f05">Ön kayıt</a>
     </nav>
   </div>
 </header>
@@ -79,9 +79,16 @@
       <h1 class="reveal">Kuyumcunuz artık <span class="grad">cebinizde.</span></h1>
       <p class="lead reveal">Müşterileriniz canlı altın fiyatlarını görür, ürünleri <b>3D</b> olarak her açıdan inceler, tek dokunuşla ayırtır ve tamir randevusu alır. Siz de dükkânı telefonunuzdan ve bilgisayarınızdan yönetirsiniz.</p>
       <div class="hero__cta reveal">
-        <a class="btn btn--gold" href="#atolye">Yüzüğü kendin dene <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--ghost" href="#musteri">Uygulamayı gör</a>
+        <a class="btn btn--gold" href="#onkayit">Ön kayıt ol <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#atolye">Yüzüğü kendin dene</a>
       </div>
+      <form class="pre pre--mini reveal" data-pre="hero" novalidate>
+        <div class="pre__t"><b>Ön kayıt</b><span>Size fiyat bilgisi için dönüş yapalım.</span></div>
+        <input name="ad" type="text" placeholder="Adınız soyadınız" autocomplete="name" aria-label="Adınız soyadınız" required>
+        <input name="tel" type="tel" placeholder="Telefon: 05xx xxx xx xx" autocomplete="tel" aria-label="Telefon" required>
+        <button class="btn btn--gold" type="submit" data-via="wa">Ön kayıt ol</button>
+        <p class="pre__msg" role="status" aria-live="polite"></p>
+      </form>
       <div class="hero__stats reveal">
         <div><b>3 ekran</b><span>Müşteri · Yönetici · Kasa (PC)</span></div>
         <div><b>3D</b><span>Ürün inceleme</span></div>
@@ -194,15 +201,47 @@
   </div>
 </section>
 
+<!-- 6a. Ön kayıt -->
+<section class="section" id="onkayit">
+  <div class="cont onk">
+    <div>
+      <span class="eyebrow reveal">Ön kayıt</span>
+      <h2 class="reveal">Yerinizi ayırtın, <span class="grad">fiyatı konuşalım.</span></h2>
+      <p class="lead reveal">Bilgilerinizi bırakın; size dükkânınıza uygun paketi ve fiyat bilgisini iletmek için ulaşalım. Ön kayıt bağlayıcı değildir.</p>
+      <ul class="vit__list reveal">
+        <li><b>1 · Bilgi</b><span>Bilgilerinizi yazın, mesajınız tek dokunuşla bize ulaşsın.</span></li>
+        <li><b>2 · Dönüş</b><span>Size telefonla ya da mesajla fiyat bilgisini iletelim.</span></li>
+        <li><b>3 · Gösterim</b><span>İsterseniz sistemi kendi ürünlerinizle canlı gösterelim.</span></li>
+      </ul>
+    </div>
+    <form class="pre reveal" data-pre="full" novalidate>
+      <div class="pre__row"><label>Adınız soyadınız<input name="ad" type="text" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" placeholder="05xx xxx xx xx" autocomplete="tel" required></label></div>
+      <div class="pre__row"><label>Dükkân adı<input name="dukkan" type="text" autocomplete="organization"></label><label>Şehir<input name="sehir" type="text" autocomplete="address-level2"></label></div>
+      <fieldset><legend>İlgilendikleriniz</legend>
+        <label class="ck"><input type="checkbox" name="ilgi" value="Müşteri uygulaması" checked><span>Müşteri uygulaması</span></label>
+        <label class="ck"><input type="checkbox" name="ilgi" value="Yönetici uygulaması" checked><span>Yönetici uygulaması</span></label>
+        <label class="ck"><input type="checkbox" name="ilgi" value="Kasa programı, barkod ve fiş"><span>Kasa programı, barkod ve fiş</span></label>
+        <label class="ck"><input type="checkbox" name="ilgi" value="3D ürün inceleme"><span>3D ürün inceleme</span></label>
+        <label class="ck"><input type="checkbox" name="ilgi" value="Defter ve borç hatırlatma"><span>Defter ve borç hatırlatma</span></label>
+      </fieldset>
+      <label>Notunuz (isteğe bağlı)<textarea name="not" rows="3"></textarea></label>
+      <label class="ck"><input type="checkbox" name="onay" required><span>Bilgilerimin yalnızca benimle iletişim kurmak için kullanılmasını kabul ediyorum.</span></label>
+      <div class="pre__act"><button class="btn btn--gold" type="submit" data-via="wa">WhatsApp ile gönder</button><button class="btn btn--ghost" type="submit" data-via="mail">E-posta ile gönder</button></div>
+      <p class="pre__msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <!-- 6. İletişim -->
 <section class="section" id="iletisim" style="padding-top:20px">
   <div class="cont">
     <div class="cta reveal">
       <span class="eyebrow">Kuyumcunuza özel kurulum</span>
-      <h2>Canlı gösterim ister misiniz?</h2>
+      <h2>Önce konuşmak mı istersiniz?</h2>
       <p class="lead" style="margin-inline:auto">Sistemi kendi ürünlerinizle birlikte, kısa bir görüşmede gösterelim.</p>
       <div class="hero__cta">
         <a class="btn btn--gold" href="tel:+905456249711"><svg class="icon"><use href="#i-call"/></svg>Ara</a>
+        <a class="btn btn--ghost" href="#onkayit">Ön kayıt formu</a>
         <a class="btn btn--ghost" href="mailto:mustafad2ed48@gmail.com?subject=Kuyumcum%20TR%20demo%20talebi"><svg class="icon"><use href="#i-mail"/></svg>E-posta gönder</a>
       </div>
     </div>
