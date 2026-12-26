@@ -219,3 +219,16 @@
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+/* Kuyumcum TR bölümü: sayfa bağlantısını panoya kopyala (müşterilerle paylaşmak için) */
+(() => {
+  const btn = document.getElementById('ktCopy');
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const url = new URL('kuyumcumtr/', location.href).href;
+    const label = btn.querySelector('span');
+    try { await navigator.clipboard.writeText(url); label.textContent = 'Kopyalandı ✓'; }
+    catch (e) { prompt('Bağlantıyı kopyalayın:', url); }
+    setTimeout(() => { label.textContent = 'Bağlantıyı kopyala'; }, 2200);
+  });
+})();

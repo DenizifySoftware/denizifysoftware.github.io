@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuyumcum TR — Kuyumcular için dijital yönetim ve müşteri uygulaması</title>
+  <meta name="description" content="Kuyumcum TR: canlı altın fiyatları, 3D ürün inceleme, mağazadan ayırtma, tamir randevusu ve kuyumcu işletmesi için mobil + masaüstü yönetim sistemi.">
+  <meta name="theme-color" content="#0c0905">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kuyumcum TR — Kuyumcunuz artık cebinizde">
+  <meta property="og:site_name" content="Kuyumcum TR">
+  <meta property="og:description" content="Canlı fiyatlar, 3D ürün inceleme, ayırtma, tamir randevusu ve işletme yönetimi — hepsi tek sistemde.">
+  <meta property="og:image" content="https://denizifysoftware.github.io/kuyumcumtr/logo.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kt.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect width="6" height="12" x="9" y="2" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="m3 9 9-6 9 6M5 9v9M9 9v9M15 9v9M19 9v9M3 21h18"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M13 10h5M13 14h4M5.5 16c.6-1.6 2-2.2 3-2.2s2.4.6 3 2.2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect width="18" height="5" x="3" y="8" rx="1"/><path d="M12 8v13M5 13v8h14v-8M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M6.5 17v4H20"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v3M12 9v9M17 5v13"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 13.6 13.6 22 2 10.4 10.4 2z" transform="scale(.9) translate(1.5 1)"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 6 0Zm14 0-3 7a3.5 3.5 0 0 0 6 0Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5ZM3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7ZM12 12 3 7M12 12l9-5M12 12v10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10H3z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8ZM7 7h.01"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7zM6 19.5a1.5 1.5 0 1 0 0-.01M18 19.5a1.5 1.5 0 1 0 0-.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect width="18" height="12" x="3" y="8" rx="3"/><path d="M12 8V4M8 14h.01M16 14h.01M9 18v3M15 18v3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+</svg>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="cont nav__in">
+    <a class="brand" href="#ana"><img src="logo.png" alt="Kuyumcum TR logosu"><span>Kuyumcum TR</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <nav class="nav__links" id="links" aria-label="Sayfa menüsü">
+      <a href="#atolye">3D Deneme</a>
+      <a href="#musteri">Müşteri</a>
+      <a href="#yonetici">Yönetici</a>
+      <a href="#ozellikler">Özellikler</a>
+      <a class="btn btn--gold" href="#iletisim" style="padding:.55rem 1.1rem;color:#2a1f05">Demo iste</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- 1. HERO + canlı 3D yüzük -->
+<section class="hero" id="ana">
+  <div class="cont hero__grid">
+    <div>
+      <span class="eyebrow reveal">Kuyumcular için dijital sistem</span>
+      <h1 class="reveal">Kuyumcunuz artık <span class="grad">cebinizde.</span></h1>
+      <p class="lead reveal">Müşterileriniz canlı altın fiyatlarını görür, ürünleri <b>3D</b> olarak her açıdan inceler, tek dokunuşla ayırtır ve tamir randevusu alır. Siz de dükkânı telefonunuzdan ve bilgisayarınızdan yönetirsiniz.</p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--gold" href="#atolye">Yüzüğü kendin dene <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#musteri">Uygulamayı gör</a>
+      </div>
+      <div class="hero__stats reveal">
+        <div><b>3 ekran</b><span>Müşteri · Yönetici · Kasa (PC)</span></div>
+        <div><b>3D</b><span>Ürün inceleme</span></div>
+        <div><b>Canlı</b><span>Altın fiyatları</span></div>
+      </div>
+    </div>
+    <div class="stage reveal" id="heroStage">
+      <div class="stage__halo"></div>
+      <canvas id="heroRing" aria-label="Döndürülebilir 3D altın yüzük"></canvas>
+      <span class="stage__fallback"></span>
+      <span class="stage__hint"><svg class="icon"><use href="#i-cube"/></svg>Sürükleyerek döndürün</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 3D atölye -->
+<section class="section" id="atolye">
+  <div class="cont">
+    <span class="eyebrow reveal">3D deneme atölyesi</span>
+    <h2 class="reveal">Alyansı, tektaşı <span class="grad">satın almadan önce</span> görün.</h2>
+    <p class="lead reveal">Aşağıdaki yüzük gerçek zamanlı 3D çizilir: döndürün, metali ve taşı değiştirin. Müşterileriniz uygulamada ürünleri bu şekilde inceler.</p>
+    <div class="lab reveal">
+      <div class="stage" style="max-height:520px"><div class="stage__halo"></div><canvas id="labRing" aria-label="Özelleştirilebilir 3D yüzük"></canvas><span class="stage__fallback"></span></div>
+      <div class="ctl">
+        <div><h3>Metal</h3><div class="swatches" id="metals"></div></div>
+        <div><h3>Taş</h3><div class="swatches" id="gems"></div></div>
+        <div><h3>Taş büyüklüğü</h3><div class="range"><input id="gemSize" type="range" min="0.13" max="0.30" step="0.005" value="0.2" aria-label="Taş büyüklüğü"><output id="gemOut">0,50 ct</output></div></div>
+        <div><h3>Kuşak genişliği</h3><div class="range"><input id="band" type="range" min="0.10" max="0.26" step="0.005" value="0.16" aria-label="Kuşak genişliği"><output id="bandOut">4,0 mm</output></div></div>
+        <label class="toggle"><input id="spin" type="checkbox" checked> Kendiliğinden dönsün</label>
+        <div class="spec" aria-live="polite"><div><small>Ayar</small><b id="spAyar">14 ayar</b></div><div><small>Tahmini</small><b id="spGram">3,4 g</b></div><div><small>Taş</small><b id="spGem">Pırlanta</b></div></div>
+        <p class="note" style="text-align:left;margin:0">Değerler örnektir; gerçek ürün bilgisi mağazanın girdiği ayar ve gramdan gelir.</p>
+      </div>
+    </div>
+    <div class="tryon reveal">
+      <div class="hand" aria-hidden="true">
+        <svg viewBox="0 0 190 190"><path d="M62 190c-4-40-10-62-14-82-3-14 6-20 13-12l12 15V40c0-9 14-9 14 0v52h2V30c0-9 14-9 14 0v62h2V38c0-9 14-9 14 0v58h2V54c0-8 13-8 13 0v70c0 30-8 48-14 66Z" fill="#6b4a2b" stroke="#a37a4a" stroke-width="2"/>
+          <g class="ringfx"><ellipse cx="94" cy="112" rx="15" ry="6" fill="none" stroke="#e3b44a" stroke-width="5"/><path d="m94 100-5-6 3-4h4l3 4z" fill="#fff" opacity=".95"/></g></svg>
+        <span class="scan"></span>
+      </div>
+      <div><span class="chip chip--pilot">Geliştirme aşamasında</span><h3 style="font-size:1.4rem;margin:.6rem 0 .4rem">Fotoğrafta dene</h3><p class="lead" style="font-size:.95rem">Elinizin fotoğrafını çekin, yüzük parmağınıza yerleşsin. Yakında müşteri uygulamasında.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Müşteri gözünden -->
+<section class="section" id="musteri">
+  <div class="cont">
+    <span class="eyebrow reveal">Müşteri gözünden</span>
+    <h2 class="reveal">Müşterileriniz için <span class="grad">tek uygulama.</span></h2>
+    <p class="lead reveal">Fiyata bakmak, ürün seçmek, ayırtmak, tamir randevusu almak — dükkâna gitmeden, telefonundan.</p>
+    <div class="player reveal" id="plCust" data-kind="cust"><div class="tabs" role="tablist" aria-label="Müşteri uygulaması adımları"></div><div class="stagebox"><div class="phone"><div class="scr"></div></div></div></div>
+  </div>
+</section>
+
+<!-- 4. Yönetici -->
+<section class="section" id="yonetici">
+  <div class="cont">
+    <span class="eyebrow reveal">Yönetici tarafı</span>
+    <h2 class="reveal">Dükkân <span class="grad">elinizin altında.</span></h2>
+    <p class="lead reveal">Gün içinde telefonunuzdan, kasada bilgisayarınızdan: aynı veri, aynı anda.</p>
+    <div class="seg reveal" role="group" aria-label="Görünüm"><button type="button" id="segM" aria-pressed="true"><svg class="icon"><use href="#i-phone"/></svg>Mobil</button><button type="button" id="segP" aria-pressed="false"><svg class="icon"><use href="#i-monitor"/></svg>Bilgisayar (Kasa)</button></div>
+    <div class="player player--rev reveal" id="plAdm" data-kind="adm"><div class="stagebox"><div class="phone"><div class="scr dark"></div></div></div><div class="tabs" role="tablist" aria-label="Yönetim uygulaması adımları"></div></div>
+    <div class="player player--rev" id="plPos" data-kind="pos" hidden><div class="stagebox"><div class="laptop"><div class="laptop__lid"><div class="pos"></div></div><div class="laptop__base"></div></div></div><div class="tabs" role="tablist" aria-label="Kasa programı adımları"></div></div>
+  </div>
+</section>
+
+<!-- 5. Özellikler -->
+<section class="section" id="ozellikler">
+  <div class="cont">
+    <span class="eyebrow reveal">Sistemdeki her şey</span>
+    <h2 class="reveal">Tek sistemde <span class="grad">tüm özellikler.</span></h2>
+    <p class="lead reveal"><span class="chip chip--new">Hazır</span> olanlar kullanıma uygundur; <span class="chip chip--pilot">Pilot</span> olanlar test ortamında veya sınırlı kullanımdadır.</p>
+    <div class="fgrid" id="fgrid"></div>
+    <p class="note">Ekranlardaki fiyat, ürün ve isimler örnek verilerdir; gerçek müşteri bilgisi içermez.</p>
+  </div>
+</section>
+
+<!-- 6. İletişim -->
+<section class="section" id="iletisim" style="padding-top:20px">
+  <div class="cont">
+    <div class="cta reveal">
+      <span class="eyebrow">Kuyumcunuza özel kurulum</span>
+      <h2>Canlı gösterim ister misiniz?</h2>
+      <p class="lead" style="margin-inline:auto">Sistemi kendi ürünlerinizle birlikte, kısa bir görüşmede gösterelim.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="tel:+905456249711"><svg class="icon"><use href="#i-call"/></svg>Ara</a>
+        <a class="btn btn--ghost" href="mailto:mustafad2ed48@gmail.com?subject=Kuyumcum%20TR%20demo%20talebi"><svg class="icon"><use href="#i-mail"/></svg>E-posta gönder</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="cont">© <span id="yil">2026</span> Kuyumcum TR · <a href="../">Denizify Software</a> tarafından geliştirilmiştir.</div></footer>
+<script src="kt.js" defer></script>
+</body>
+</html>

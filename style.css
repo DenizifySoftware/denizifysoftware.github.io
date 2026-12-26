@@ -1587,3 +1587,31 @@ html.modal-open { overflow: hidden; }
     transition-duration: .01ms !important;
   }
 }
+
+/* ==========================================================================
+   Öne çıkan proje: Kuyumcum TR (ayrı sayfa: kuyumcumtr/)
+   ========================================================================== */
+.kt-feature { padding-top: clamp(30px, 5vw, 60px); }
+.kt-card {
+  display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(24px, 4vw, 56px); align-items: center;
+  padding: clamp(24px, 4vw, 52px); border-radius: 30px; position: relative; overflow: hidden;
+  border: 1px solid rgba(227, 180, 74, .28);
+  background: radial-gradient(600px 320px at 90% 0%, rgba(227, 180, 74, .16), transparent 70%), rgba(255, 255, 255, .035);
+}
+.kt-card h2 { font-family: var(--font-display); font-size: clamp(2rem, 4.6vw, 3.4rem); margin: .5rem 0 .8rem; line-height: 1.05; }
+.kt-card .eyebrow { color: #e3b44a; }
+.kt-list { list-style: none; display: grid; gap: .55rem; margin: 1.2rem 0 1.6rem; color: var(--text-soft); }
+.kt-list li { display: flex; gap: .6rem; align-items: flex-start; }
+.kt-list .icon { color: #e3b44a; margin-top: .25rem; flex: none; }
+.kt-card__visual { display: grid; place-items: center; position: relative; }
+.kt-card__visual::before {
+  content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(227, 180, 74, .3), transparent 68%); filter: blur(14px);
+}
+.kt-card__visual img {
+  position: relative; width: min(280px, 70%); height: auto; border-radius: 28%;
+  box-shadow: 0 30px 70px -26px rgba(0, 0, 0, .9), 0 0 0 1px rgba(227, 180, 74, .35);
+  transition: transform .5s var(--ease);
+}
+.kt-card__visual:hover img { transform: rotate(-4deg) scale(1.05); }
+@media (max-width: 820px) { .kt-card { grid-template-columns: 1fr; } .kt-card__visual { order: -1; } }
