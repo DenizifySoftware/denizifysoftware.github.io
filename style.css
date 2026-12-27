@@ -341,3 +341,25 @@ body { position: relative; overflow-x: clip; }
 .social:hover { background: var(--navy); }
 .btn--line:hover { border-color: var(--navy); }
 .nav__link:hover, .nav__link.is-active { color: var(--navy); }
+
+
+/* ===== Bir tık koyu tema ===== */
+:root {
+  --bg: #e9e1d2;
+  --bg-alt: #ded4c0;
+  --surface: #f6f1e7;
+  --line: #d4c8b0;
+  --muted: #5f584d;
+}
+.nav { background: rgba(236,229,216,.78); }
+.project { background: rgba(246,241,231,.86); border-color: rgba(212,200,176,.95); }
+.form, .contact-card { background: rgba(246,241,231,.88); }
+.nav__menu { background: var(--bg); }
+.tags li { background: #efe8d9; }
+.marquee { background: rgba(246,241,231,.6); }
+.section--alt { background: linear-gradient(180deg, rgba(222,212,192,.9), rgba(214,203,180,.9)); }
+.footer { background: rgba(246,241,231,.55); }
+.field input, .field textarea { background: #fbf8f1; border-color: #cdc0a6; }
+.chips li { background: #f6f1e7; }
+.b1 { background: radial-gradient(circle at 30% 30%, #e6d0a4, #d9bd85 60%, transparent 72%); }
+.b3 { background: radial-gradient(circle at 50% 50%, #e8d6b3, #dcc395 55%, transparent 72%); }
