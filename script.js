@@ -144,3 +144,53 @@
     setTimeout(() => { label.textContent = 'Bağlantıyı kopyala'; }, 2200);
   });
 })();
+
+/* Dinamik katman: belirme, ilerleme çubuğu, yazı efekti, imleç ışığı */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    items.forEach((el) => io.observe(el));
+  } else items.forEach((el) => el.classList.add('is-visible'));
+
+  const bar = document.getElementById('progress');
+  if (bar) {
+    let t = false;
+    const upd = () => { const m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${m > 0 ? Math.min(scrollY / m, 1) : 0})`; t = false; };
+    addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+
+  const typed = document.getElementById('typed');
+  if (typed) {
+    const phrases = ['B2B platformlar geliştiriyorum', 'Mobil ve web uygulamalar kodluyorum', 'Ölçeklenebilir mimariler tasarlıyorum'];
+    if (reduce) typed.textContent = phrases[0];
+    else {
+      let p = 0, i = 0, del = false;
+      (function tick() {
+        const text = phrases[p];
+        i += del ? -1 : 1;
+        typed.textContent = text.slice(0, i);
+        let d = del ? 28 : 55;
+        if (!del && i === text.length) { del = true; d = 1800; }
+        else if (del && i === 0) { del = false; p = (p + 1) % phrases.length; d = 350; }
+        setTimeout(tick, d);
+      })();
+    }
+  }
+
+  if (fine && !reduce) {
+    document.querySelectorAll('.project').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+})();

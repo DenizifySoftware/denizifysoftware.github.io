@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,7 +32,13 @@
     <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></symbol>
   </svg>
+
+  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <a class="skip-link" href="#main">İçeriğe geç</a>
 
@@ -59,32 +66,40 @@
       <div class="container hero__inner">
         <div class="hero__text">
           <p class="eyebrow">Full Stack Yazılım Geliştirici</p>
-          <h1>Mustafa Deniz</h1>
+          <h1><span class="grad-text">Mustafa Deniz</span></h1>
           <p class="hero__role">B2B &amp; B2C çözüm mimarı</p>
+          <p class="hero__typed" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg><span id="typed"></span><i class="caret"></i></p>
           <p class="hero__lead">Birçok farklı sektörden işletmeyle çalışıyor; dijital dönüşümlerine liderlik eden, ölçeklenebilir yazılımlar geliştiriyorum.</p>
           <div class="actions">
-            <a class="btn btn--dark" href="#projeler">Projeleri incele <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--grad" href="#projeler">Projeleri incele <svg class="icon"><use href="#i-arrow"/></svg></a>
             <a class="btn btn--line" href="#iletisim">İletişime geç</a>
           </div>
         </div>
         <figure class="hero__photo">
-          <img src="profil.jpg" alt="Mustafa Deniz" width="420" height="420">
+          <div class="ring"><img src="profil.jpg" alt="Mustafa Deniz" width="420" height="420"></div>
+          <span class="chip chip--a">Full Stack</span>
+          <span class="chip chip--b">B2B &amp; B2C</span>
+          <span class="chip chip--c">.NET · Flutter</span>
         </figure>
       </div>
     </section>
 
+    <div class="marquee" aria-hidden="true">
+      <ul class="marquee__track"><li>.NET / C#</li><li>Flutter / Dart</li><li>SQL Server</li><li>PostgreSQL</li><li>Docker</li><li>REST API</li><li>Yapay Zekâ</li><li>3D / WebGL</li><li>.NET / C#</li><li>Flutter / Dart</li><li>SQL Server</li><li>PostgreSQL</li><li>Docker</li><li>REST API</li><li>Yapay Zekâ</li><li>3D / WebGL</li></ul>
+    </div>
+
     <section class="section" id="projeler">
       <div class="container">
-        <header class="section__head">
+        <header class="section__head reveal">
           <p class="eyebrow">Projeler</p>
-          <h2>Seçili projeler</h2>
+          <h2>Seçili <span class="grad-text">projeler</span></h2>
           <p class="section__lead">Kuyumculuk ve hukuk alanında, işletmeler ile son kullanıcılar için geliştirdiğim çözümler.</p>
         </header>
 
         <div class="projects">
 
           <!-- Kuyumcum TR: ayrı sayfa (kuyumcumtr/) -->
-          <article class="project project--feature">
+          <article class="project project--feature project--kt reveal">
             <a class="project__shot" href="kuyumcumtr/" aria-label="Kuyumcum TR sayfasını aç">
               <img src="kuyumcumtr/onizleme.jpg" alt="Kuyumcum TR sayfasından ekran görüntüsü" width="1100" height="688" loading="lazy">
             </a>
@@ -104,13 +119,13 @@
                 <li>Tamir Randevusu</li>
               </ul>
               <div class="actions">
-                <a class="btn btn--dark" href="kuyumcumtr/">Sayfayı aç <svg class="icon"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--grad" href="kuyumcumtr/">Sayfayı aç <svg class="icon"><use href="#i-arrow"/></svg></a>
                 <button class="btn btn--line" type="button" id="ktCopy"><span>Bağlantıyı kopyala</span></button>
               </div>
             </div>
           </article>
 
-          <article class="project">
+          <article class="project project--oz reveal" style="--d:.08s">
             <div class="project__body">
               <ul class="project__types" aria-label="Kategori">
                 <li class="project__type">Kuyumculuk Yönetim Sistemi</li>
@@ -128,12 +143,15 @@
               </ul>
               <div class="project__footer">
                 <button class="link-btn" type="button" data-project="ozmis" aria-haspopup="dialog" aria-label="Devamını Oku: Özmiş Kuyumculuk">Devamını oku <svg class="icon"><use href="#i-arrow"/></svg></button>
-                <span class="stores">App Store · Google Play</span>
+                <ul class="stores" aria-label="Özmiş Kuyumculuk uygulamasının mağaza bağlantıları">
+                  <li><a class="store" href="#" data-soon="App Store bağlantısı yakında eklenecek."><svg class="icon icon--fill"><use href="#i-apple"/></svg>App Store</a></li>
+                  <li><a class="store" href="#" data-soon="Android bağlantısı yakında eklenecek."><svg class="icon icon--fill"><use href="#i-play"/></svg>Android</a></li>
+                </ul>
               </div>
             </div>
           </article>
 
-          <article class="project">
+          <article class="project project--av reveal" style="--d:.16s">
             <div class="project__body">
               <ul class="project__types" aria-label="Kategori">
                 <li class="project__type">Yapay Zekâ</li>
@@ -151,7 +169,9 @@
               </ul>
               <div class="project__footer">
                 <button class="link-btn" type="button" data-project="avukat" aria-haspopup="dialog" aria-label="Devamını Oku: Avukat Cebimde">Devamını oku <svg class="icon"><use href="#i-arrow"/></svg></button>
-                <span class="stores">App Store · Google Play</span>
+                <ul class="stores" aria-label="Avukat Cebimde uygulamasının mağaza bağlantısı">
+                  <li><a class="store" href="https://apps.apple.com/tr/app/avukat-cebimde/id6819686613" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill"><use href="#i-apple"/></svg>App Store<span class="sr-only"> (yeni sekmede açılır)</span></a></li>
+                </ul>
               </div>
             </div>
           </article>
@@ -162,17 +182,17 @@
 
     <section class="section section--alt" id="hakkimda">
       <div class="container">
-        <header class="section__head">
+        <header class="section__head reveal">
           <p class="eyebrow">Hakkımda</p>
-          <h2>Profesyonel özet ve öğrenim</h2>
+          <h2>Profesyonel <span class="grad-text">özet</span> ve öğrenim</h2>
         </header>
 
         <div class="about">
           <div>
             <ul class="focus">
-              <li><h3>B2B çözümler</h3><p>İşletmeler arası stok, sipariş ve yönetim platformları.</p></li>
-              <li><h3>B2C uygulamalar</h3><p>Son kullanıcıya dokunan mobil ve web deneyimleri.</p></li>
-              <li><h3>Ölçeklenebilir mimari</h3><p>Büyümeye hazır, sürdürülebilir yazılım altyapıları.</p></li>
+              <li class="reveal"><h3>B2B çözümler</h3><p>İşletmeler arası stok, sipariş ve yönetim platformları.</p></li>
+              <li class="reveal" style="--d:.08s"><h3>B2C uygulamalar</h3><p>Son kullanıcıya dokunan mobil ve web deneyimleri.</p></li>
+              <li class="reveal" style="--d:.16s"><h3>Ölçeklenebilir mimari</h3><p>Büyümeye hazır, sürdürülebilir yazılım altyapıları.</p></li>
             </ul>
             <p class="chips-label">Teknolojiler</p>
             <ul class="chips">
@@ -187,12 +207,12 @@
 
           <div class="edu">
             <h3 class="edu__title">Öğrenim</h3>
-            <div class="edu__item">
+            <div class="edu__item reveal">
               <span class="edu__date">Devam ediyor</span>
               <h4>Uluslararası Karabük Üniversitesi</h4>
               <p>Yazılım Mühendisliği · 3. Sınıf</p>
             </div>
-            <div class="edu__item">
+            <div class="edu__item reveal">
               <span class="edu__date">Sertifikalar</span>
               <h4>Kurs sertifikaları</h4>
               <p>Çeşitli kurslardan alınmış sertifikalar.</p>
@@ -204,15 +224,15 @@
 
     <section class="section" id="iletisim">
       <div class="container">
-        <header class="section__head">
+        <header class="section__head reveal">
           <p class="eyebrow">İletişim</p>
-          <h2>Birlikte çalışalım</h2>
+          <h2>Birlikte <span class="grad-text">çalışalım</span></h2>
           <p class="section__lead">Aklınızda bir proje ya da dijitalleştirmek istediğiniz bir süreç mi var? Formu doldurun, konuşalım.</p>
         </header>
 
         <div class="contact">
           <!-- Form, mesajı ziyaretçinin e-posta uygulamasında hazır taslak olarak açar (script.js). -->
-          <form class="form" id="contactForm" novalidate>
+          <form class="form reveal" id="contactForm" novalidate>
             <div class="form__row">
               <div class="field">
                 <label for="ad">Ad</label>
@@ -235,10 +255,10 @@
               <textarea id="mesaj" name="mesaj" rows="5" placeholder="Projenizden kısaca bahsedin…" required></textarea>
               <p class="field__error" aria-live="polite"></p>
             </div>
-            <button class="btn btn--dark" type="submit">Mesajı gönder <svg class="icon"><use href="#i-send"/></svg></button>
+            <button class="btn btn--grad" type="submit">Mesajı gönder <svg class="icon"><use href="#i-send"/></svg></button>
           </form>
 
-          <aside class="contact-card" aria-label="İletişim bilgileri">
+          <aside class="contact-card reveal" style="--d:.1s" aria-label="İletişim bilgileri">
             <div class="contact-card__head">
               <img src="profil.jpg" alt="" width="56" height="56" loading="lazy">
               <div>
