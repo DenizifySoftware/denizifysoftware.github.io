@@ -47,7 +47,7 @@
   sw($('#lights'), LIGHTS, 'notr', k => { labMv.environmentImage = LIGHTS[k][1]; });
   $('#expo').addEventListener('input', e => { labMv.exposure = +e.target.value; $('#expoOut').textContent = tr(+e.target.value); });
   $('#spin').addEventListener('change', e => { labMv.autoRotate = e.target.checked; });
-  const mvTag = (pre, extra = '') => `<model-viewer src="assets/pirlanta.glb" poster="assets/pirlanta-poster.png" alt="Pırlanta tektaş yüzük 3D" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" shadow-softness="0.9" camera-controls auto-rotate rotation-per-second="40deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%" ${extra}></model-viewer>`;
+  const mvTag = (pre, extra = '') => `<model-viewer src="${window.KT_GLB}" poster="assets/pirlanta-poster.png" alt="Pırlanta tektaş yüzük 3D" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" shadow-softness="0.9" camera-controls auto-rotate rotation-per-second="40deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%" ${extra}></model-viewer>`;
 
   /* ---------- sahne oynatıcı ---------- */
   function player(root, scenes, chrome, dur = 6500) {
@@ -325,4 +325,12 @@
   const ICON_ALT = { hand: '<svg class="icon" viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6m0-1V3.5a1.5 1.5 0 0 1 3 0V10m0 0V5a1.5 1.5 0 0 1 3 0v8c0 4-2 8-6 8-3 0-4-2-6-5l-2-3a1.5 1.5 0 0 1 2.4-1.6L8 13"/></svg>' };
   $('#fgrid').innerHTML = F.map(f => `<article class="fcard reveal"><span class="ic">${ICON_ALT[f[0]] || ic(f[0])}</span><h3>${f[1]} <span class="chip ${f[3] ? 'chip--new' : 'chip--pilot'}">${f[3] ? 'Hazır' : 'Pilot'}</span></h3><em class="hook">${f[4]}</em><p>${f[2]}</p></article>`).join('');
   if ('IntersectionObserver' in window) { const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } }), { threshold: .1 }); $$('.fcard').forEach(el => io2.observe(el)); } else $$('.fcard').forEach(el => el.classList.add('in'));
+})();
+
+
+/* Ekran dışındaki bölümlerin sonsuz CSS animasyonlarını durdur (telefonda akıcılık) */
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '120px 0px' });
+  document.querySelectorAll('.section, .hero').forEach(s => io.observe(s));
 })();

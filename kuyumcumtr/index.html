@@ -12,7 +12,7 @@
   <meta property="og:description" content="Canlı fiyatlar, 3D ürün inceleme, ayırtma, tamir randevusu ve işletme yönetimi — hepsi tek sistemde.">
   <meta property="og:image" content="https://denizifysoftware.github.io/kuyumcumtr/logo.png">
   <link rel="icon" type="image/png" href="favicon.png">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');window.KT_LITE=matchMedia('(max-width:860px),(pointer:coarse)').matches;window.KT_GLB=window.KT_LITE?'assets/pirlanta-mobil.glb':'assets/pirlanta.glb';</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -97,7 +97,7 @@
     </div>
     <div class="stage reveal" id="heroStage">
       <div class="stage__halo"></div>
-      <model-viewer id="heroRing" src="assets/pirlanta.glb" poster="assets/pirlanta-poster.png" alt="Pırlanta tektaş yüzük 3D modeli" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" shadow-softness="0.9" camera-controls auto-rotate rotation-per-second="26deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%" ></model-viewer>
+      <model-viewer id="heroRing" data-glb poster="assets/pirlanta-poster.png" alt="Pırlanta tektaş yüzük 3D modeli" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" shadow-softness="0.9" camera-controls auto-rotate rotation-per-second="26deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%" ></model-viewer>
       <span class="stage__hint"><svg class="icon"><use href="#i-cube"/></svg>Sürükleyerek döndürün</span>
     </div>
   </div>
@@ -110,7 +110,7 @@
     <h2 class="reveal">Alyansı, tektaşı <span class="grad">satın almadan önce</span> görün.</h2>
     <p class="lead reveal">Aşağıdaki yüzük, ürün fotoğrafından üretilmiş gerçek 3D model: sürükleyip döndürün, metal rengini ve stüdyo ışığını değiştirin. Müşterileriniz uygulamada ürünleri bu şekilde inceler.</p>
     <div class="lab reveal">
-      <div class="stage" style="max-height:520px"><div class="stage__halo"></div><model-viewer id="labRing" src="assets/pirlanta.glb" poster="assets/pirlanta-poster.png" alt="Pırlanta tektaş yüzük 3D modeli" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" shadow-softness="0.9" camera-controls auto-rotate rotation-per-second="26deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%" ></model-viewer></div>
+      <div class="stage" style="max-height:520px"><div class="stage__halo"></div><model-viewer id="labRing" loading="lazy" data-glb poster="assets/pirlanta-poster.png" alt="Pırlanta tektaş yüzük 3D modeli" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" shadow-softness="0.9" camera-controls auto-rotate rotation-per-second="26deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%" ></model-viewer></div>
       <div class="ctl">
         <div><h3>Metal rengi</h3><div class="swatches" id="metals"></div></div>
         <div><h3>Stüdyo ışığı</h3><div class="swatches" id="lights"></div></div>
@@ -147,7 +147,7 @@
     <div class="vit__frame reveal" id="vitFrame">
       <img src="assets/urunler/pirlanta-1.jpg" alt="Pırlanta tektaş yüzük, önden" class="on" data-m="0">
       <img src="assets/urunler/pirlanta-2.jpg" alt="Pırlanta tektaş yüzük, yandan" data-m="1">
-      <model-viewer data-m="2" src="assets/pirlanta.glb" poster="assets/pirlanta-poster.png" alt="Pırlanta tektaş yüzük 3D" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" camera-controls auto-rotate rotation-per-second="30deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%"></model-viewer>
+      <model-viewer data-m="2" loading="lazy" data-glb poster="assets/pirlanta-poster.png" alt="Pırlanta tektaş yüzük 3D" environment-image="assets/studio-notr.hdr" tone-mapping="neutral" exposure="1.05" shadow-intensity="0.7" camera-controls auto-rotate rotation-per-second="30deg" interaction-prompt="none" disable-zoom camera-orbit="0deg 75deg 120%"></model-viewer>
       <div class="vit__tabs" role="tablist"><button type="button" class="on" data-i="0">Fotoğraf 1</button><button type="button" data-i="1">Fotoğraf 2</button><button type="button" data-i="2">3D</button></div>
     </div>
     <p class="note" style="grid-column:1/-1">Fotoğraflar örnek üründür; buradaki 3D model, ikinci fotoğraftan yapay zekâ ile üretilmiştir. ölçü, renk ve ayrıntılar gerçek üründen farklı olabilir.</p>
@@ -250,6 +250,7 @@
 </main>
 
 <footer class="foot"><div class="cont">© <span id="yil">2026</span> Kuyumcum TR · <a href="../">Denizify Software</a> tarafından geliştirilmiştir.</div></footer>
+<script>document.querySelectorAll('model-viewer[data-glb]').forEach(function(m){m.setAttribute('src',window.KT_GLB)});</script>
 <script src="kt.js" defer></script>
 </body>
 </html>

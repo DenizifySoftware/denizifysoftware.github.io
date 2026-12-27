@@ -452,3 +452,14 @@ model-viewer{width:100%;height:100%;display:block;background:transparent;--poste
 .pre--mini input{font-size:15px;padding:.8rem .9rem}.pre--mini .pre__t b{font-size:1.05rem}
 .pre--mini .btn{white-space:nowrap}
 .stagebox{overflow-x:clip}.player{min-width:0}.player>*{min-width:0}
+
+
+/* ===== Telefon akıcılığı ===== */
+.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+@media (max-width:860px),(pointer:coarse){
+  .nav.solid,.vit__tabs{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav.solid{background:rgba(12,9,5,.96)}
+  .vit__tabs{background:rgba(20,17,10,.9)}
+  .stagebox::before,.stage__halo{filter:none}
+  *{-webkit-tap-highlight-color:transparent}
+}
