@@ -20,7 +20,7 @@
       subtitle: 'Kuyumculuk İşletmelerine Özel Dijital Yönetim Sistemi',
       intro: [
         'Özmiş Kuyumculuk, kuyumcu işletmelerinin günlük operasyonlarını dijital ortama taşıyarak yönetim süreçlerini kolaylaştırmak amacıyla geliştirilmiş bütünleşik bir yazılım çözümüdür.',
-        'Sistem, işletme yöneticileri için bir yönetim panelinden ve müşteriler için ayrı bir mobil uygulamadan oluşmaktadır. Müşteri uygulaması App Store\'da yayındadır.',
+        'Sistem, işletme yöneticileri için bir yönetim panelinden ve müşteriler için ayrı bir mobil uygulamadan oluşmaktadır. Müşteri uygulaması App Store ve Google Play\'de yayındadır.',
       ],
       sections: [
         {
