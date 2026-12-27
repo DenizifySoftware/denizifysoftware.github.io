@@ -363,3 +363,13 @@ body { position: relative; overflow-x: clip; }
 .chips li { background: #f6f1e7; }
 .b1 { background: radial-gradient(circle at 30% 30%, #e6d0a4, #d9bd85 60%, transparent 72%); }
 .b3 { background: radial-gradient(circle at 50% 50%, #e8d6b3, #dcc395 55%, transparent 72%); }
+
+/* Geniş, yatay kart (web sitesi) */
+.project--wide { grid-column: 1 / -1; }
+.project--wide .project__body { flex-direction: row; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding-block: 24px; }
+.project--wide .project__body > * { margin: 0; }
+.project--wide .project__types { flex-basis: 100%; }
+.project--wide h3 { font-size: 24px; }
+.project--wide p { flex: 1 1 260px; }
+.project--wide .tags { display: none; }
+.project--wide .project__footer { margin: 0 0 0 auto; padding: 0; }

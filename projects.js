@@ -16,36 +16,11 @@
 
   // blocks: düz metin = paragraf, { label, items } = madde listesi
   const PROJECTS = {
-    'ozmis-musteri': {
-      subtitle: 'Müşterilere Özel Mobil Uygulama',
+    ozmis: {
+      subtitle: 'Kuyumculuk İşletmelerine Özel Dijital Yönetim Sistemi',
       intro: [
-        'Özmiş Kuyumcu uygulaması, müşterilerin işletmeyle gerçekleştirdiği işlemleri daha şeffaf şekilde takip edebilmesini sağlar.',
-        'Uygulama App Store\'da yayındadır.',
-      ],
-      sections: [
-        {
-          heading: 'Müşteri Mobil Uygulaması',
-          blocks: [
-            {
-              label: 'Özellikleri:',
-              items: [
-                'Canlı ve güncel altın fiyatlarını görüntüleme.',
-                'İşletmeden satın alınan ürünlerin kayıtlarını inceleme.',
-                'İşletmeye bırakılan emanetleri takip etme.',
-                'Önceki işlemlere ve hesap geçmişine erişme.',
-                'İşletmeden gönderilen anlık bildirimleri alma.',
-              ],
-            },
-          ],
-        },
-      ],
-      goal: 'Müşterilere şeffaf, hızlı ve erişilebilir bir deneyim sunmak.',
-    },
-
-    'ozmis-panel': {
-      subtitle: 'Kuyumculuk İşletmelerine Özel Yönetim Paneli',
-      intro: [
-        'İşletme yönetim paneli, kuyumcu işletmelerinin günlük operasyonlarını dijital ortama taşıyarak yönetim süreçlerini kolaylaştırmak amacıyla geliştirilmiştir.',
+        'Özmiş Kuyumculuk, kuyumcu işletmelerinin günlük operasyonlarını dijital ortama taşıyarak yönetim süreçlerini kolaylaştırmak amacıyla geliştirilmiş bütünleşik bir yazılım çözümüdür.',
+        'Sistem, işletme yöneticileri için bir yönetim panelinden ve müşteriler için ayrı bir mobil uygulamadan oluşmaktadır. Müşteri uygulaması App Store\'da yayındadır.',
       ],
       sections: [
         {
@@ -72,8 +47,24 @@
             'Böylece işletme, müşteri bazında geçmiş kayıtları kolayca görüntüleyebilir ve takip edebilir.',
           ],
         },
+        {
+          heading: 'Müşteri Mobil Uygulaması',
+          blocks: [
+            'Müşterilerin işletmeyle gerçekleştirdiği işlemleri daha şeffaf şekilde takip edebilmesini sağlar.',
+            {
+              label: 'Özellikleri:',
+              items: [
+                'Canlı ve güncel altın fiyatlarını görüntüleme.',
+                'İşletmeden satın alınan ürünlerin kayıtlarını inceleme.',
+                'İşletmeye bırakılan emanetleri takip etme.',
+                'Önceki işlemlere ve hesap geçmişine erişme.',
+                'İşletmeden gönderilen anlık bildirimleri alma.',
+              ],
+            },
+          ],
+        },
       ],
-      goal: 'Geleneksel kuyumculuk işlemlerini modern dijital altyapıyla birleştirerek işletme yönetimini kolaylaştırmak.',
+      goal: 'Geleneksel kuyumculuk işlemlerini modern dijital altyapıyla birleştirerek hem işletme yönetimini kolaylaştırmak hem de müşterilere şeffaf, hızlı ve erişilebilir bir deneyim sunmak.',
     },
 
     avukat: {
