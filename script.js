@@ -1,9 +1,6 @@
 (() => {
   'use strict';
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
   /* ---------- Bildirim (toast) ---------- */
 
   const toastEl = document.getElementById('toast');
@@ -22,7 +19,6 @@
   function initNav() {
     const nav = document.getElementById('nav');
     const toggle = document.getElementById('navToggle');
-    const progress = document.getElementById('scrollProgress');
     if (!nav) return;
 
     const setOpen = (open) => {
@@ -36,12 +32,9 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setOpen(false); });
 
-    // Kaydırma: üst ilerleme çubuğu + menünün koyulaşması
+    // Kaydırma: menü altına ince çizgi
     let ticking = false;
     const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
-      if (progress) progress.style.transform = `scaleX(${ratio})`;
       nav.classList.toggle('is-scrolled', window.scrollY > 24);
       ticking = false;
     };
@@ -62,84 +55,6 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach((s) => spy.observe(s));
-  }
-
-  /* ---------- Scroll ile beliren öğeler ---------- */
-
-  function initReveal() {
-    const items = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      items.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    items.forEach((el) => io.observe(el));
-  }
-
-  /* ---------- Hero: yazı efekti ---------- */
-
-  function initTyped() {
-    const el = document.getElementById('typed');
-    if (!el) return;
-    const phrases = [
-      'B2B platformlar geliştiriyorum',
-      'Mobil ve web uygulamalar kodluyorum',
-      'Ölçeklenebilir mimariler tasarlıyorum',
-    ];
-    if (reducedMotion) { el.textContent = phrases[0]; return; }
-
-    let phrase = 0;
-    let index = 0;
-    let deleting = false;
-
-    (function tick() {
-      const text = phrases[phrase];
-      index += deleting ? -1 : 1;
-      el.textContent = text.slice(0, index);
-
-      let delay = deleting ? 30 : 60;
-      if (!deleting && index === text.length) { deleting = true; delay = 1900; }
-      else if (deleting && index === 0) { deleting = false; phrase = (phrase + 1) % phrases.length; delay = 380; }
-      setTimeout(tick, delay);
-    })();
-  }
-
-  /* ---------- İmleç efektleri: 3D eğim + takip eden ışık ---------- */
-
-  function initPointerEffects() {
-    if (!finePointer || reducedMotion) return;
-
-    document.querySelectorAll('.tilt').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        card.classList.add('is-tilting');
-        card.style.setProperty('--rx', `${((0.5 - py) * 9).toFixed(2)}deg`);
-        card.style.setProperty('--ry', `${((px - 0.5) * 11).toFixed(2)}deg`);
-        card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
-        card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
-      });
-      card.addEventListener('pointerleave', () => {
-        card.classList.remove('is-tilting');
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-      });
-    });
-
-    document.querySelectorAll('.spotlight').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        el.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
-    });
   }
 
   /* ---------- Henüz adresi girilmemiş bağlantılar (href="#") ---------- */
@@ -210,9 +125,6 @@
   /* ---------- Başlat ---------- */
 
   initNav();
-  initReveal();
-  initTyped();
-  initPointerEffects();
   initPlaceholderLinks();
   initForm();
 
