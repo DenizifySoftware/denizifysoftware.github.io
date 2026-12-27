@@ -299,3 +299,45 @@ body { position: relative; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; }
 }
+
+
+/* ===== Kurumsal palet: lacivert-antrasit + bronz-altın (renkli geçişler kaldırıldı) ===== */
+:root {
+  --navy: #1b2438;
+  --navy-2: #2d3a56;
+  --gold: #a07c3a;
+  --gold-2: #c9a45c;
+  --g1: var(--navy); --g2: var(--gold); --g3: var(--navy-2);
+  --grad: linear-gradient(120deg, var(--navy), var(--navy-2));
+  --accent: #8a6a2f;
+}
+.blob { opacity: .38; filter: blur(90px); }
+.b1 { background: radial-gradient(circle at 30% 30%, #ecd9b6, #e2c996 60%, transparent 72%); }
+.b2 { background: radial-gradient(circle at 60% 40%, #d7dde8, #c3cbdb 55%, transparent 72%); }
+.b3 { background: radial-gradient(circle at 50% 50%, #efe2c8, #e6d3ad 55%, transparent 72%); }
+.progress { background: linear-gradient(90deg, var(--gold), var(--gold-2)); height: 2px; }
+.grad-text { background: linear-gradient(100deg, var(--ink) 0%, #4a3a1c 45%, var(--gold) 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn--grad { background: linear-gradient(120deg, var(--navy), var(--navy-2) 60%, #3b4a6b); background-size: 160% 100%; box-shadow: 0 10px 24px -14px rgba(27,36,56,.8); }
+.btn--grad:hover { box-shadow: 0 16px 28px -14px rgba(27,36,56,.9); }
+.nav__logo { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: var(--gold-2); }
+.hero__typed .icon { color: var(--gold); fill: var(--gold); }
+.caret { background: var(--gold); }
+.ring { background: conic-gradient(from var(--a, 0deg), #e7d3a4, #a07c3a, #6e5524, #d9bd7f, #e7d3a4); box-shadow: 0 30px 60px -34px rgba(27,36,56,.45); }
+.chip { color: var(--navy); border-color: rgba(201,164,92,.35); }
+.marquee__track li, .marquee__track li:nth-child(n) { border-color: var(--line); color: #3b352c; }
+.project, .project--oz, .project--av { --c1: #c9a45c; --c2: #8a6a2f; }
+.project--av { --c1: #5c6b8c; --c2: #1b2438; }
+.project::after { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(201,164,92,.14), transparent 60%); }
+.project:hover { box-shadow: 0 28px 48px -34px rgba(27,36,56,.45); }
+.project h3 { background: none; color: var(--ink); -webkit-text-fill-color: currentColor; }
+.project__types { color: var(--accent); }
+.tags li { background: #faf6ee; border-color: var(--line); }
+.link-btn { border-bottom-color: var(--gold); }
+.store:hover { background: linear-gradient(120deg, var(--gold), #7a5c2e); box-shadow: 0 12px 22px -14px rgba(122,92,46,.8); }
+.section--alt { background: linear-gradient(180deg, rgba(239,232,218,.85), rgba(232,224,207,.85)); }
+.focus li { border-image: linear-gradient(180deg, var(--gold-2), var(--gold)) 1; }
+.chips li:hover { border-color: var(--gold); }
+.field input:focus, .field textarea:focus { border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(45,58,86,.14); }
+.social:hover { background: var(--navy); }
+.btn--line:hover { border-color: var(--navy); }
+.nav__link:hover, .nav__link.is-active { color: var(--navy); }
